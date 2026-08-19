@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Placement Accountability</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Header -->
+        <header class="header">
+            <div>
+                <h1>Placement Accountability</h1>
+                <p>Stay consistent. Crack the placements.</p>
+            </div>
+
+            <div class="date" id="todayDate"></div>
+        </header>
+
+
+        <!-- Add Task -->
+        <section class="add-task-section">
+
+            <h2>Add Today's Task</h2>
+
+            <div class="add-task-form">
+
+                <select id="personSelect">
+                    <option value="Spidey">🕷️ Spidey</option>
+                    <option value="Batman">🦇 Batman</option>
+                </select>
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter your task..."
+                >
+
+                <button id="addTaskBtn">
+                    Add Task
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Overall Progress -->
+        <section class="overall-progress">
+
+            <div class="progress-header">
+                <h2>Today's Progress</h2>
+                <span id="overallPercentage">0%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div
+                    class="progress-fill"
+                    id="overallProgress"
+                ></div>
+            </div>
+
+            <p id="overallText">
+                0 of 0 tasks completed
+            </p>
+
+        </section>
+
+
+        <!-- Task Boards -->
+        <main class="task-container">
+
+            <!-- My Tasks -->
+            <section class="task-card spidey-card">
+
+                <div class="task-card-header">
+
+                    <div>
+                        <h2>🕷️ Spidey's Tasks</h2>
+                        <p id="myProgressText">0 of 0 completed</p>
+                    </div>
+
+                    <div class="person-percentage" id="myPercentage">
+                        0%
+                    </div>
+
+                </div>
+
+                <div class="progress-bar small">
+                    <div class="progress-fill" id="myProgress"></div>
+                </div>
+
+
+                <div class="completed-toggle">
+                    <button
+                        class="completed-btn"
+                        id="myCompletedBtn"
+                        onclick="toggleCompleted('my')"
+                    >
+                        ✓ Completed <span id="myCompletedCount">0</span>
+                    </button>
+                </div>
+
+                <div
+                    class="completed-list"
+                    id="myCompletedList"
+                    style="display: none;"
+                >
+                </div>
+
+
+                <div
+                    class="task-list"
+                    id="myTaskList"
+                >
+                </div>
+
+            </section>
+
+
+            <!-- Friend Tasks -->
+            <section class="task-card batman-card">
+
+                <div class="task-card-header">
+
+                    <div>
+                        <h2>🦇 Batman's Tasks</h2>
+                        <p id="friendProgressText">0 of 0 completed</p>
+                    </div>
+
+                    <div class="person-percentage" id="friendPercentage">
+                        0%
+                    </div>
+
+                </div>
+
+                <div class="progress-bar small">
+                    <div class="progress-fill" id="friendProgress"></div>
+                </div>
+
+
+                <div class="completed-toggle">
+                    <button
+                        class="completed-btn"
+                        id="friendCompletedBtn"
+                        onclick="toggleCompleted('friend')"
+                    >
+                        ✓ Completed <span id="friendCompletedCount">0</span>
+                    </button>
+                </div>
+
+                <div
+                    class="completed-list"
+                    id="friendCompletedList"
+                    style="display: none;"
+                >
+                </div>
+
+
+                <div
+                    class="task-list"
+                    id="friendTaskList"
+                >
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- History -->
+        <section class="history-section">
+
+            <button id="historyBtn">
+                View Previous Days
+            </button>
+
+        </section>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
