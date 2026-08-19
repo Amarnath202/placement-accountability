@@ -1,427 +1,6 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #090b10;
-    color: #ffffff;
-    min-height: 100vh;
-}
-
-/* =========================
-   APP
-========================= */
-
-.app {
-    width: 100%;
-    max-width: 1150px;
-    margin: auto;
-    padding: 30px 20px 60px;
-}
-
-
-/* =========================
-   HEADER
-========================= */
-
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-    padding: 25px;
-    background: linear-gradient(
-        135deg,
-        #151922,
-        #0b0d12
-    );
-    border: 1px solid #252936;
-    border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-}
-
-.header h1 {
-    font-size: 32px;
-    margin-bottom: 8px;
-    letter-spacing: 1px;
-}
-
-.header p {
-    color: #9ca3af;
-}
-
-.date {
-    background: #111318;
-    padding: 12px 18px;
-    border-radius: 10px;
-    border: 1px solid #333;
-    font-weight: bold;
-    color: #ffffff;
-}
-
-
-/* =========================
-   ADD TASK
-========================= */
-
-.add-task-section {
-    background: #111318;
-    padding: 22px;
-    border-radius: 16px;
-    margin-bottom: 20px;
-    border: 1px solid #292d36;
-}
-
-.add-task-section h2 {
-    font-size: 20px;
-    margin-bottom: 15px;
-}
-
-.add-task-form {
-    display: flex;
-    gap: 10px;
-}
-
-.add-task-form select,
-.add-task-form input {
-    padding: 12px;
-    border: 1px solid #363a45;
-    border-radius: 8px;
-    font-size: 15px;
-    background: #0b0d12;
-    color: white;
-}
-
-.add-task-form select {
-    width: 150px;
-}
-
-.add-task-form input {
-    flex: 1;
-}
-
-.add-task-form input::placeholder {
-    color: #6b7280;
-}
-
-.add-task-form input:focus,
-.add-task-form select:focus {
-    outline: none;
-    border-color: #ef233c;
-}
-
-.add-task-form button {
-    border: none;
-    background: #e21b2d;
-    color: white;
-    padding: 12px 22px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: 0.2s;
-}
-
-.add-task-form button:hover {
-    background: #ff263d;
-    transform: translateY(-1px);
-}
-
-
-/* =========================
-   OVERALL PROGRESS
-========================= */
-
-.overall-progress {
-    background: #111318;
-    padding: 22px;
-    border-radius: 16px;
-    margin-bottom: 20px;
-    border: 1px solid #292d36;
-}
-
-.progress-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-}
-
-.progress-header h2 {
-    font-size: 20px;
-}
-
-.progress-header span {
-    font-size: 24px;
-    font-weight: bold;
-    color: #facc15;
-}
-
-.progress-bar {
-    width: 100%;
-    height: 12px;
-    background: #252832;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(
-        90deg,
-        #e21b2d,
-        #2563eb
-    );
-    border-radius: 20px;
-    transition: width 0.3s ease;
-}
-
-.overall-progress p {
-    margin-top: 10px;
-    color: #9ca3af;
-}
-
-
-/* =========================
-   TASK CARDS
-========================= */
-
-.task-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-
-/* =========================
-   COMMON CARD
-========================= */
-
-.task-card {
-    padding: 22px;
-    border-radius: 18px;
-    position: relative;
-    overflow: hidden;
-    min-height: 300px;
-}
-
-.task-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 5px;
-}
-
-
-/* =========================
-   SPIDER-MAN CARD
-========================= */
-
-.task-card:first-child {
-    background:
-        linear-gradient(
-            145deg,
-            #170b0e,
-            #0b0d12
-        );
-
-    border: 1px solid #7f1d1d;
-
-    box-shadow:
-        0 0 25px rgba(220, 20, 40, 0.12);
-}
-
-.task-card:first-child::before {
-    background: linear-gradient(
-        90deg,
-        #e21b2d,
-        #2563eb
-    );
-}
-
-.task-card:first-child h2 {
-    color: #ef3340;
-}
-
-.task-card:first-child .person-percentage {
-    color: #ef3340;
-}
-
-.task-card:first-child .progress-fill {
-    background: linear-gradient(
-        90deg,
-        #e21b2d,
-        #2563eb
-    );
-}
-
-
-/* =========================
-   BATMAN CARD
-========================= */
-
-.task-card:last-child {
-    background:
-        linear-gradient(
-            145deg,
-            #111111,
-            #08090b
-        );
-
-    border: 1px solid #4b5563;
-
-    box-shadow:
-        0 0 25px rgba(250, 204, 21, 0.08);
-}
-
-.task-card:last-child::before {
-    background: #facc15;
-}
-
-.task-card:last-child h2 {
-    color: #facc15;
-}
-
-.task-card:last-child .person-percentage {
-    color: #facc15;
-}
-
-.task-card:last-child .progress-fill {
-    background: linear-gradient(
-        90deg,
-        #facc15,
-        #a16207
-    );
-}
-
-
-/* =========================
-   CARD HEADER
-========================= */
-
-.task-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-}
-
-.task-card-header h2 {
-    font-size: 22px;
-    margin-bottom: 5px;
-}
-
-.task-card-header p {
-    color: #9ca3af;
-    font-size: 14px;
-}
-
-.person-percentage {
-    font-size: 26px;
-    font-weight: bold;
-}
-
-.progress-bar.small {
-    height: 7px;
-    margin-bottom: 18px;
-}
-
-
-/* =========================
-   TASK LIST
-========================= */
-
-.task-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.task-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 13px;
-    background: rgba(0, 0, 0, 0.35);
-    border-radius: 9px;
-    border: 1px solid #292d36;
-    transition: 0.2s;
-}
-
-.task-item:hover {
-    transform: translateX(3px);
-    border-color: #4b5563;
-}
-
-.task-item input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    cursor: pointer;
-}
-
-.task-text {
-    flex: 1;
-    font-size: 15px;
-}
-
-.task-item.completed .task-text {
-    text-decoration: line-through;
-    color: #6b7280;
-}
-
-.delete-btn {
-    border: none;
-    background: transparent;
-    color: #ef4444;
-    cursor: pointer;
-    font-size: 16px;
-    padding: 5px;
-}
-
-.delete-btn:hover {
-    color: #ff5a67;
-}
-
-
-/* =========================
-   EMPTY MESSAGE
-========================= */
-
-.empty-message {
-    text-align: center;
-    padding: 30px 10px;
-    color: #6b7280;
-}
-
-
-/* =========================
-   HISTORY
-========================= */
-
-.history-section {
-    text-align: center;
-    margin-top: 25px;
-}
-
-.history-section button {
-    border: 1px solid #374151;
-    background: #111318;
-    color: white;
-    padding: 12px 22px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.history-section button:hover {
-    border-color: #facc15;
-    color: #facc15;
-}
+/* ==========================================
+   RESET
+========================================== */
 
 * {
     margin: 0;
@@ -429,225 +8,402 @@ body {
     box-sizing: border-box;
 }
 
+
+/* ==========================================
+   BODY
+========================================== */
+
 body {
-    font-family: Arial, Helvetica, sans-serif;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
     background: #090b10;
+
     color: #ffffff;
+
     min-height: 100vh;
+
 }
 
-/* =========================
+
+/* ==========================================
    APP
-========================= */
+========================================== */
 
 .app {
+
     width: 100%;
+
     max-width: 1150px;
+
     margin: auto;
-    padding: 30px 20px 60px;
+
+    padding:
+        30px
+        20px
+        60px;
+
 }
 
 
-/* =========================
+/* ==========================================
    HEADER
-========================= */
+========================================== */
 
 .header {
+
     display: flex;
-    justify-content: space-between;
+
+    justify-content:
+        space-between;
+
     align-items: center;
+
     margin-bottom: 30px;
+
     padding: 25px;
-    background: linear-gradient(
-        135deg,
-        #151922,
-        #0b0d12
-    );
-    border: 1px solid #252936;
+
+    background:
+        linear-gradient(
+            135deg,
+            #151922,
+            #0b0d12
+        );
+
+    border:
+        1px solid
+        #252936;
+
     border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+    box-shadow:
+        0 10px 30px
+        rgba(0,0,0,0.5);
+
 }
+
 
 .header h1 {
+
     font-size: 32px;
+
     margin-bottom: 8px;
+
     letter-spacing: 1px;
+
 }
+
 
 .header p {
+
     color: #9ca3af;
+
 }
+
 
 .date {
+
     background: #111318;
-    padding: 12px 18px;
+
+    padding:
+        12px
+        18px;
+
     border-radius: 10px;
-    border: 1px solid #333;
+
+    border:
+        1px solid
+        #333;
+
     font-weight: bold;
-    color: #ffffff;
+
 }
 
 
-/* =========================
+/* ==========================================
    ADD TASK
-========================= */
+========================================== */
 
 .add-task-section {
+
     background: #111318;
+
     padding: 22px;
+
     border-radius: 16px;
+
     margin-bottom: 20px;
-    border: 1px solid #292d36;
+
+    border:
+        1px solid
+        #292d36;
+
 }
+
 
 .add-task-section h2 {
+
     font-size: 20px;
+
     margin-bottom: 15px;
+
 }
 
+
 .add-task-form {
+
     display: flex;
+
     gap: 10px;
+
 }
+
 
 .add-task-form select,
 .add-task-form input {
+
     padding: 12px;
-    border: 1px solid #363a45;
+
+    border:
+        1px solid
+        #363a45;
+
     border-radius: 8px;
+
     font-size: 15px;
+
     background: #0b0d12;
+
     color: white;
+
 }
+
 
 .add-task-form select {
+
     width: 150px;
+
 }
+
 
 .add-task-form input {
+
     flex: 1;
+
 }
 
+
 .add-task-form input::placeholder {
+
     color: #6b7280;
+
 }
+
 
 .add-task-form input:focus,
 .add-task-form select:focus {
+
     outline: none;
+
     border-color: #ef233c;
+
 }
+
 
 .add-task-form button {
+
     border: none;
+
     background: #e21b2d;
+
     color: white;
-    padding: 12px 22px;
+
+    padding:
+        12px
+        22px;
+
     border-radius: 8px;
+
     cursor: pointer;
+
     font-weight: bold;
+
     transition: 0.2s;
+
 }
+
 
 .add-task-form button:hover {
+
     background: #ff263d;
-    transform: translateY(-1px);
+
+    transform:
+        translateY(-1px);
+
 }
 
 
-/* =========================
+/* ==========================================
    OVERALL PROGRESS
-========================= */
+========================================== */
 
 .overall-progress {
+
     background: #111318;
+
     padding: 22px;
+
     border-radius: 16px;
+
     margin-bottom: 20px;
-    border: 1px solid #292d36;
+
+    border:
+        1px solid
+        #292d36;
+
 }
+
 
 .progress-header {
+
     display: flex;
-    justify-content: space-between;
+
+    justify-content:
+        space-between;
+
     align-items: center;
+
     margin-bottom: 12px;
+
 }
+
 
 .progress-header h2 {
+
     font-size: 20px;
+
 }
+
 
 .progress-header span {
+
     font-size: 24px;
+
     font-weight: bold;
+
     color: #facc15;
+
 }
+
 
 .progress-bar {
+
     width: 100%;
+
     height: 12px;
+
     background: #252832;
+
     border-radius: 20px;
+
     overflow: hidden;
+
 }
+
 
 .progress-fill {
+
     height: 100%;
+
     width: 0%;
-    background: linear-gradient(
-        90deg,
-        #e21b2d,
-        #2563eb
-    );
+
+    background:
+        linear-gradient(
+            90deg,
+            #e21b2d,
+            #2563eb
+        );
+
     border-radius: 20px;
-    transition: width 0.3s ease;
+
+    transition:
+        width
+        0.3s
+        ease;
+
 }
+
 
 .overall-progress p {
+
     margin-top: 10px;
+
     color: #9ca3af;
+
 }
 
 
-/* =========================
-   TASK CARDS
-========================= */
+/* ==========================================
+   TASK CONTAINER
+========================================== */
 
 .task-container {
+
     display: grid;
-    grid-template-columns: 1fr 1fr;
+
+    grid-template-columns:
+        1fr 1fr;
+
     gap: 20px;
+
 }
 
 
-/* =========================
-   COMMON CARD
-========================= */
+/* ==========================================
+   TASK CARD
+========================================== */
 
 .task-card {
+
     padding: 22px;
+
     border-radius: 18px;
+
     position: relative;
+
     overflow: hidden;
+
     min-height: 300px;
+
 }
+
 
 .task-card::before {
+
     content: "";
+
     position: absolute;
+
     top: 0;
+
     left: 0;
+
     width: 100%;
+
     height: 5px;
+
 }
 
 
-/* =========================
-   SPIDER-MAN CARD
-========================= */
+/* ==========================================
+   SPIDEY
+========================================== */
 
-.task-card:first-child {
+.spidey-card {
+
     background:
         linear-gradient(
             145deg,
@@ -655,42 +411,63 @@ body {
             #0b0d12
         );
 
-    border: 1px solid #7f1d1d;
+    border:
+        1px solid
+        #7f1d1d;
 
     box-shadow:
-        0 0 25px rgba(220, 20, 40, 0.12);
+        0 0 25px
+        rgba(220,20,40,0.12);
+
 }
 
-.task-card:first-child::before {
-    background: linear-gradient(
-        90deg,
-        #e21b2d,
-        #2563eb
-    );
+
+.spidey-card::before {
+
+    background:
+        linear-gradient(
+            90deg,
+            #e21b2d,
+            #2563eb
+        );
+
 }
 
-.task-card:first-child h2 {
+
+.spidey-card h2 {
+
     color: #ef3340;
+
 }
 
-.task-card:first-child .person-percentage {
+
+.spidey-card
+.person-percentage {
+
     color: #ef3340;
-}
 
-.task-card:first-child .progress-fill {
-    background: linear-gradient(
-        90deg,
-        #e21b2d,
-        #2563eb
-    );
 }
 
 
-/* =========================
-   BATMAN CARD
-========================= */
+.spidey-card
+.progress-fill {
 
-.task-card:last-child {
+    background:
+        linear-gradient(
+            90deg,
+            #e21b2d,
+            #2563eb
+        );
+
+}
+
+
+/* ==========================================
+   BATMAN
+========================================== */
+
+.batman-card {
+
     background:
         linear-gradient(
             145deg,
@@ -698,559 +475,806 @@ body {
             #08090b
         );
 
-    border: 1px solid #4b5563;
+    border:
+        1px solid
+        #4b5563;
 
     box-shadow:
-        0 0 25px rgba(250, 204, 21, 0.08);
+        0 0 25px
+        rgba(250,204,21,0.08);
+
 }
 
-.task-card:last-child::before {
+
+.batman-card::before {
+
     background: #facc15;
+
 }
 
-.task-card:last-child h2 {
+
+.batman-card h2 {
+
     color: #facc15;
+
 }
 
-.task-card:last-child .person-percentage {
+
+.batman-card
+.person-percentage {
+
     color: #facc15;
-}
 
-.task-card:last-child .progress-fill {
-    background: linear-gradient(
-        90deg,
-        #facc15,
-        #a16207
-    );
 }
 
 
-/* =========================
+.batman-card
+.progress-fill {
+
+    background:
+        linear-gradient(
+            90deg,
+            #facc15,
+            #a16207
+        );
+
+}
+
+
+/* ==========================================
    CARD HEADER
-========================= */
+========================================== */
 
 .task-card-header {
+
     display: flex;
-    justify-content: space-between;
+
+    justify-content:
+        space-between;
+
     align-items: center;
+
     margin-bottom: 12px;
+
 }
+
 
 .task-card-header h2 {
+
     font-size: 22px;
+
     margin-bottom: 5px;
+
 }
+
 
 .task-card-header p {
+
     color: #9ca3af;
+
     font-size: 14px;
+
 }
+
 
 .person-percentage {
+
     font-size: 26px;
+
     font-weight: bold;
+
 }
+
 
 .progress-bar.small {
+
     height: 7px;
+
     margin-bottom: 18px;
+
 }
 
 
-/* =========================
+/* ==========================================
    TASK LIST
-========================= */
+========================================== */
 
 .task-list {
+
     display: flex;
+
     flex-direction: column;
+
     gap: 10px;
-}
 
-.task-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 13px;
-    background: rgba(0, 0, 0, 0.35);
-    border-radius: 9px;
-    border: 1px solid #292d36;
-    transition: 0.2s;
-}
-
-.task-item:hover {
-    transform: translateX(3px);
-    border-color: #4b5563;
-}
-
-.task-item input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    cursor: pointer;
-}
-
-.task-text {
-    flex: 1;
-    font-size: 15px;
-}
-
-.task-item.completed .task-text {
-    text-decoration: line-through;
-    color: #6b7280;
-}
-
-.delete-btn {
-    border: none;
-    background: transparent;
-    color: #ef4444;
-    cursor: pointer;
-    font-size: 16px;
-    padding: 5px;
-}
-
-.delete-btn:hover {
-    color: #ff5a67;
 }
 
 
-/* =========================
-   EMPTY MESSAGE
-========================= */
-
-.empty-message {
-    text-align: center;
-    padding: 30px 10px;
-    color: #6b7280;
-}
-
-
-/* =========================
-   HISTORY
-========================= */
-
-.history-section {
-    text-align: center;
-    margin-top: 25px;
-}
-
-.history-section button {
-    border: 1px solid #374151;
-    background: #111318;
-    color: white;
-    padding: 12px 22px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.history-section button:hover {
-    border-color: #facc15;
-    color: #facc15;
-}
-
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 700px) {
-
-    .app {
-        padding: 18px 12px 40px;
-    }
-
-    .header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-    }
-
-    .header h1 {
-        font-size: 26px;
-    }
-
-    .date {
-        width: 100%;
-        text-align: center;
-    }
-
-    .add-task-form {
-        flex-direction: column;
-    }
-
-    .add-task-form select {
-        width: 100%;
-    }
-
-    .add-task-form button {
-        width: 100%;
-    }
-
-    .task-container {
-        grid-template-columns: 1fr;
-    }
-
-    /* =========================
-   TASK TABS
-========================= */
-
-.task-tabs {
-    display: flex;
-    gap: 6px;
-    margin: 18px 0 15px;
-    padding: 4px;
-    background: rgba(0, 0, 0, 0.45);
-    border-radius: 10px;
-    border: 1px solid #292d36;
-}
-
-.task-tab {
-    flex: 1;
-    border: none;
-    background: transparent;
-    color: #777f8f;
-    padding: 9px 10px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: bold;
-    transition: all 0.2s ease;
-}
-
-.task-tab span {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    min-width: 20px;
-    height: 20px;
-    margin-left: 5px;
-    padding: 0 5px;
-    border-radius: 10px;
-    font-size: 11px;
-    background: rgba(255, 255, 255, 0.08);
-}
-
-
-/* =========================
-   SPIDEY TABS
-========================= */
-
-.spidey-card .task-tab.active {
-    background: linear-gradient(
-        135deg,
-        #b91c1c,
-        #dc2626
-    );
-
-    color: white;
-
-    box-shadow:
-        0 0 12px rgba(220, 38, 38, 0.25);
-}
-
-.spidey-card .task-tab.active span {
-    background: rgba(255, 255, 255, 0.18);
-}
-
-
-/* =========================
-   BATMAN TABS
-========================= */
-
-.batman-card .task-tab.active {
-    background: linear-gradient(
-        135deg,
-        #854d0e,
-        #ca8a04
-    );
-
-    color: white;
-
-    box-shadow:
-        0 0 12px rgba(250, 204, 21, 0.18);
-}
-
-.batman-card .task-tab.active span {
-    background: rgba(255, 255, 255, 0.18);
-}
-
-
-/* =========================
-   TAB HOVER
-========================= */
-
-.task-tab:hover:not(.active) {
-    background: rgba(255, 255, 255, 0.06);
-    color: #d1d5db;
-}
-
-
-/* =========================
+/* ==========================================
    TASK ITEM
-========================= */
+========================================== */
 
 .task-item {
+
     display: flex;
+
     align-items: center;
+
     gap: 11px;
+
     padding: 13px;
-    background: rgba(0, 0, 0, 0.30);
+
+    background:
+        rgba(0,0,0,0.30);
+
     border-radius: 9px;
-    border: 1px solid #292d36;
-    transition: all 0.2s ease;
+
+    border:
+        1px solid
+        #292d36;
+
+    transition:
+        all
+        0.2s
+        ease;
+
 }
+
 
 .task-item:hover {
-    transform: translateX(3px);
-    border-color: #4b5563;
+
+    transform:
+        translateX(3px);
+
+    border-color:
+        #4b5563;
+
 }
 
 
-/* =========================
-   TASK CONTENT
-========================= */
+.task-item
+input[type="checkbox"] {
+
+    width: 18px;
+
+    height: 18px;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+
+}
+
 
 .task-content {
+
     flex: 1;
+
     min-width: 0;
+
 }
+
 
 .task-text {
+
     display: block;
+
     font-size: 15px;
+
     color: #f3f4f6;
+
     word-break: break-word;
+
 }
 
-
-/* =========================
-   TASK TIME
-========================= */
 
 .task-time {
+
     display: block;
+
     margin-top: 5px;
+
     font-size: 11px;
+
     color: #6b7280;
+
 }
 
-
-/* Completed timestamp */
 
 .completed-time {
+
     color: #facc15;
+
 }
 
-
-/* =========================
-   COMPLETED TASK
-========================= */
 
 .task-item.completed {
+
     opacity: 0.72;
-    background: rgba(0, 0, 0, 0.20);
+
+    background:
+        rgba(0,0,0,0.20);
+
 }
 
-.task-item.completed .task-text {
-    text-decoration: line-through;
+
+.task-item.completed
+.task-text {
+
+    text-decoration:
+        line-through;
+
     color: #6b7280;
+
 }
 
 
-/* =========================
-   CHECKBOX
-========================= */
+/* ==========================================
+   DELETE
+========================================== */
 
-.task-item input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
+.delete-btn {
+
+    border: none;
+
+    background: transparent;
+
+    color: #ef4444;
+
     cursor: pointer;
-    flex-shrink: 0;
+
+    font-size: 16px;
+
+    padding: 5px;
+
 }
 
 
-/* =========================
-   EMPTY TAB
-========================= */
+.delete-btn:hover {
 
-.empty-message {
-    text-align: center;
-    padding: 28px 10px;
-    color: #6b7280;
-    font-size: 13px;
-}
+    color: #ff5a67;
 
-.empty-message::before {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 22px;
 }
 
 
-/* Pending empty */
-
-.pending-empty::before {
-    content: "⚡";
-}
-
-
-/* Completed empty */
-
-.completed-empty::before {
-    content: "✓";
-    color: #facc15;
-}
-}
-
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 700px) {
-
-    .app {
-        padding: 18px 12px 40px;
-    }
-
-    .header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-    }
-
-    .header h1 {
-        font-size: 26px;
-    }
-
-    .date {
-        width: 100%;
-        text-align: center;
-    }
-
-    .add-task-form {
-        flex-direction: column;
-    }
-
-    .add-task-form select {
-        width: 100%;
-    }
-
-    .add-task-form button {
-        width: 100%;
-    }
-
-    .task-container {
-        grid-template-columns: 1fr;
-    }
-
-    
-}
-/* =========================
+/* ==========================================
    COMPLETED BUTTON
-========================= */
+========================================== */
 
 .completed-toggle {
+
     margin-top: 18px;
+
     display: flex;
-    justify-content: flex-end;
+
+    justify-content:
+        flex-end;
+
 }
+
 
 .completed-btn {
-    border: 1px solid #374151;
-    background: rgba(0, 0, 0, 0.35);
+
+    border:
+        1px solid
+        #374151;
+
+    background:
+        rgba(0,0,0,0.35);
+
     color: #9ca3af;
-    padding: 8px 14px;
+
+    padding:
+        8px
+        14px;
+
     border-radius: 8px;
+
     cursor: pointer;
+
     font-size: 13px;
+
     font-weight: bold;
-    transition: all 0.2s ease;
+
+    transition:
+        all
+        0.2s
+        ease;
+
 }
 
+
 .completed-btn span {
+
     display: inline-flex;
-    justify-content: center;
+
+    justify-content:
+        center;
+
     align-items: center;
 
     min-width: 20px;
+
     height: 20px;
 
     margin-left: 5px;
 
     border-radius: 10px;
 
-    background: rgba(255, 255, 255, 0.08);
+    background:
+        rgba(255,255,255,0.08);
+
 }
 
 
 /* Spidey */
 
-.spidey-card .completed-btn:hover {
-    border-color: #ef3340;
-    color: #ef3340;
+.spidey-card
+.completed-btn:hover {
+
+    border-color:
+        #ef3340;
+
+    color:
+        #ef3340;
+
 }
 
-.spidey-card .completed-btn.open {
+
+.spidey-card
+.completed-btn.open {
+
     background: #7f1d1d;
-    border-color: #dc2626;
+
+    border-color:
+        #dc2626;
+
     color: white;
+
 }
 
 
 /* Batman */
 
-.batman-card .completed-btn:hover {
-    border-color: #facc15;
-    color: #facc15;
+.batman-card
+.completed-btn:hover {
+
+    border-color:
+        #facc15;
+
+    color:
+        #facc15;
+
 }
 
-.batman-card .completed-btn.open {
+
+.batman-card
+.completed-btn.open {
+
     background: #854d0e;
-    border-color: #ca8a04;
+
+    border-color:
+        #ca8a04;
+
     color: white;
+
 }
 
 
-/* =========================
+/* ==========================================
    COMPLETED LIST
-========================= */
+========================================== */
 
 .completed-list {
+
     margin-top: 12px;
+
     display: flex;
+
     flex-direction: column;
+
     gap: 10px;
+
 }
 
 
-/* Completed task */
+.completed-list
+.task-item {
 
-.completed-list .task-item {
     opacity: 0.75;
+
 }
 
-.completed-list .task-text {
-    text-decoration: line-through;
+
+.completed-list
+.task-text {
+
+    text-decoration:
+        line-through;
+
     color: #777f8f;
+
 }
 
-
-/* Completion time */
-
-.completed-time {
-    display: block;
-    margin-top: 5px;
-    font-size: 11px;
-    color: #facc15;
-}
-
-
-/* Completed empty state */
 
 .completed-empty {
+
     text-align: center;
-    padding: 18px 10px;
+
+    padding:
+        18px
+        10px;
+
     color: #6b7280;
+
     font-size: 13px;
+
+}
+
+
+/* ==========================================
+   EMPTY
+========================================== */
+
+.empty-message {
+
+    text-align: center;
+
+    padding:
+        28px
+        10px;
+
+    color: #6b7280;
+
+    font-size: 13px;
+
+}
+
+
+/* ==========================================
+   HISTORY BUTTON
+========================================== */
+
+.history-section {
+
+    text-align: center;
+
+    margin-top: 30px;
+
+}
+
+
+.history-section button {
+
+    border:
+        1px solid
+        #374151;
+
+    background: #111318;
+
+    color: white;
+
+    padding:
+        12px
+        22px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    transition:
+        all
+        0.2s
+        ease;
+
+}
+
+
+.history-section button:hover {
+
+    border-color:
+        #facc15;
+
+    color:
+        #facc15;
+
+    transform:
+        translateY(-1px);
+
+}
+
+
+/* ==========================================
+   HISTORY CONTAINER
+========================================== */
+
+.history-container {
+
+    margin-top: 20px;
+
+    text-align: left;
+
+}
+
+
+.history-day {
+
+    background: #111318;
+
+    border:
+        1px solid
+        #292d36;
+
+    border-radius: 14px;
+
+    margin-bottom: 15px;
+
+    overflow: hidden;
+
+}
+
+
+.history-day-header {
+
+    padding: 16px 18px;
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items: center;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(
+            135deg,
+            #151922,
+            #0b0d12
+        );
+
+}
+
+
+.history-day-header h3 {
+
+    font-size: 16px;
+
+}
+
+
+.history-summary {
+
+    color: #9ca3af;
+
+    font-size: 12px;
+
+}
+
+
+.history-day-content {
+
+    padding: 18px;
+
+}
+
+
+.history-person {
+
+    margin-bottom: 20px;
+
+}
+
+
+.history-person:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+.history-person-title {
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+
+}
+
+
+.history-person-title.spidey {
+
+    color: #ef3340;
+
+}
+
+
+.history-person-title.batman {
+
+    color: #facc15;
+
+}
+
+
+.history-task {
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 11px 13px;
+
+    margin-bottom: 8px;
+
+    background:
+        rgba(0,0,0,0.30);
+
+    border:
+        1px solid
+        #292d36;
+
+    border-radius: 8px;
+
+}
+
+
+.history-task-name {
+
+    flex: 1;
+
+    font-size: 14px;
+
+}
+
+
+.history-status {
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+
+}
+
+
+.history-status.completed {
+
+    color: #22c55e;
+
+}
+
+
+.history-status.not-completed {
+
+    color: #ef4444;
+
+}
+
+
+.history-time {
+
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 10px;
+
+    color: #6b7280;
+
+}
+
+
+.history-empty {
+
+    text-align: center;
+
+    padding: 30px;
+
+    color: #6b7280;
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .app {
+
+        padding:
+            18px
+            12px
+            40px;
+
+    }
+
+
+    .header {
+
+        flex-direction: column;
+
+        align-items:
+            flex-start;
+
+        gap: 15px;
+
+    }
+
+
+    .header h1 {
+
+        font-size: 26px;
+
+    }
+
+
+    .date {
+
+        width: 100%;
+
+        text-align: center;
+
+    }
+
+
+    .add-task-form {
+
+        flex-direction: column;
+
+    }
+
+
+    .add-task-form select {
+
+        width: 100%;
+
+    }
+
+
+    .add-task-form button {
+
+        width: 100%;
+
+    }
+
+
+    .task-container {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .history-task {
+
+        flex-direction:
+            column;
+
+        align-items:
+            flex-start;
+
+    }
+
+
+    .history-status {
+
+        white-space:
+            normal;
+
+    }
+
 }

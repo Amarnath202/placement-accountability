@@ -10,8 +10,10 @@
 const SUPABASE_URL =
     "https://dwjtkxehmnqgbiklntdf.supabase.co";
 
+
 const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_RZbn7MBA5es3quB56YIMqg_En1jgp4n";
+
 
 const supabaseClient =
     window.supabase.createClient(
@@ -24,100 +26,194 @@ const supabaseClient =
 // DATE
 // ==========================================
 
-let today = new Date();
+let today =
+    new Date();
 
-let todayKey = getDateKey(today);
 
-let currentDateKey = todayKey;
+let todayKey =
+    getDateKey(today);
+
+
+let currentDateKey =
+    todayKey;
 
 
 // ==========================================
-// DOM ELEMENTS
+// DOM
 // ==========================================
 
 const todayDate =
-    document.getElementById("todayDate");
+    document.getElementById(
+        "todayDate"
+    );
+
 
 const personSelect =
-    document.getElementById("personSelect");
+    document.getElementById(
+        "personSelect"
+    );
+
 
 const taskInput =
-    document.getElementById("taskInput");
+    document.getElementById(
+        "taskInput"
+    );
+
 
 const addTaskBtn =
-    document.getElementById("addTaskBtn");
+    document.getElementById(
+        "addTaskBtn"
+    );
 
 
-// Spidey
+// ==========================================
+// SPIDEY
+// ==========================================
 
 const myTaskList =
-    document.getElementById("myTaskList");
+    document.getElementById(
+        "myTaskList"
+    );
+
 
 const myCompletedList =
-    document.getElementById("myCompletedList");
+    document.getElementById(
+        "myCompletedList"
+    );
+
 
 const myPercentage =
-    document.getElementById("myPercentage");
+    document.getElementById(
+        "myPercentage"
+    );
+
 
 const myProgress =
-    document.getElementById("myProgress");
+    document.getElementById(
+        "myProgress"
+    );
+
 
 const myProgressText =
-    document.getElementById("myProgressText");
+    document.getElementById(
+        "myProgressText"
+    );
+
 
 const myCompletedCount =
-    document.getElementById("myCompletedCount");
+    document.getElementById(
+        "myCompletedCount"
+    );
 
 
-// Batman
+// ==========================================
+// BATMAN
+// ==========================================
 
 const friendTaskList =
-    document.getElementById("friendTaskList");
+    document.getElementById(
+        "friendTaskList"
+    );
+
 
 const friendCompletedList =
-    document.getElementById("friendCompletedList");
+    document.getElementById(
+        "friendCompletedList"
+    );
+
 
 const friendPercentage =
-    document.getElementById("friendPercentage");
+    document.getElementById(
+        "friendPercentage"
+    );
+
 
 const friendProgress =
-    document.getElementById("friendProgress");
+    document.getElementById(
+        "friendProgress"
+    );
+
 
 const friendProgressText =
-    document.getElementById("friendProgressText");
+    document.getElementById(
+        "friendProgressText"
+    );
+
 
 const friendCompletedCount =
-    document.getElementById("friendCompletedCount");
+    document.getElementById(
+        "friendCompletedCount"
+    );
 
 
-// Overall
+// ==========================================
+// OVERALL
+// ==========================================
 
 const overallPercentage =
-    document.getElementById("overallPercentage");
+    document.getElementById(
+        "overallPercentage"
+    );
+
 
 const overallProgress =
-    document.getElementById("overallProgress");
+    document.getElementById(
+        "overallProgress"
+    );
+
 
 const overallText =
-    document.getElementById("overallText");
+    document.getElementById(
+        "overallText"
+    );
 
 
-// Completed buttons
+// ==========================================
+// COMPLETED BUTTONS
+// ==========================================
 
 const myCompletedBtn =
-    document.getElementById("myCompletedBtn");
+    document.getElementById(
+        "myCompletedBtn"
+    );
+
 
 const friendCompletedBtn =
-    document.getElementById("friendCompletedBtn");
+    document.getElementById(
+        "friendCompletedBtn"
+    );
+
+
+// ==========================================
+// HISTORY
+// ==========================================
+
+const historyBtn =
+    document.getElementById(
+        "historyBtn"
+    );
+
+
+const historyContainer =
+    document.getElementById(
+        "historyContainer"
+    );
+
+
+let historyOpen =
+    false;
 
 
 // ==========================================
 // COMPLETED PANEL STATE
 // ==========================================
 
-let myCompletedOpen = false;
+let myCompletedOpen =
+    false;
 
-let friendCompletedOpen = false;
+
+let friendCompletedOpen =
+    false;
 
 
 // ==========================================
@@ -141,7 +237,9 @@ taskInput.addEventListener(
     "keydown",
     function (event) {
 
-        if (event.key === "Enter") {
+        if (
+            event.key === "Enter"
+        ) {
 
             addTask();
 
@@ -157,9 +255,13 @@ async function addTask() {
         taskInput.value.trim();
 
 
-    if (taskText === "") {
+    if (
+        taskText === ""
+    ) {
 
-        alert("Please enter a task.");
+        alert(
+            "Please enter a task."
+        );
 
         taskInput.focus();
 
@@ -168,7 +270,9 @@ async function addTask() {
     }
 
 
-    addTaskBtn.disabled = true;
+    addTaskBtn.disabled =
+        true;
+
 
     addTaskBtn.textContent =
         "Adding...";
@@ -200,7 +304,9 @@ async function addTask() {
             });
 
 
-    addTaskBtn.disabled = false;
+    addTaskBtn.disabled =
+        false;
+
 
     addTaskBtn.textContent =
         "Add Task";
@@ -223,7 +329,9 @@ async function addTask() {
     }
 
 
-    taskInput.value = "";
+    taskInput.value =
+        "";
+
 
     taskInput.focus();
 
@@ -234,7 +342,7 @@ async function addTask() {
 
 
 // ==========================================
-// LOAD TODAY'S TASKS
+// LOAD TODAY
 // ==========================================
 
 async function loadTasks() {
@@ -280,17 +388,20 @@ async function loadTasks() {
 
 
 // ==========================================
-// RENDER TASKS
+// RENDER TODAY
 // ==========================================
 
-function renderTasks(tasks) {
+function renderTasks(
+    tasks
+) {
 
     const spideyTasks =
         tasks.filter(
             function (task) {
 
                 return (
-                    task.person === "Spidey"
+                    task.person ===
+                    "Spidey"
                 );
 
             }
@@ -302,7 +413,8 @@ function renderTasks(tasks) {
             function (task) {
 
                 return (
-                    task.person === "Batman"
+                    task.person ===
+                    "Batman"
                 );
 
             }
@@ -369,7 +481,7 @@ function renderTasks(tasks) {
 
 
 // ==========================================
-// PENDING TASKS
+// PENDING
 // ==========================================
 
 function renderPendingTasks(
@@ -377,7 +489,8 @@ function renderPendingTasks(
     container
 ) {
 
-    container.innerHTML = "";
+    container.innerHTML =
+        "";
 
 
     const pendingTasks =
@@ -385,14 +498,17 @@ function renderPendingTasks(
             function (task) {
 
                 return (
-                    task.status === "pending"
+                    task.status ===
+                    "pending"
                 );
 
             }
         );
 
 
-    if (pendingTasks.length === 0) {
+    if (
+        pendingTasks.length === 0
+    ) {
 
         container.innerHTML = `
             <div class="empty-message">
@@ -419,7 +535,7 @@ function renderPendingTasks(
 
 
 // ==========================================
-// COMPLETED TASKS
+// COMPLETED
 // ==========================================
 
 function renderCompletedTasks(
@@ -427,7 +543,8 @@ function renderCompletedTasks(
     container
 ) {
 
-    container.innerHTML = "";
+    container.innerHTML =
+        "";
 
 
     const completedTasks =
@@ -435,14 +552,17 @@ function renderCompletedTasks(
             function (task) {
 
                 return (
-                    task.status === "completed"
+                    task.status ===
+                    "completed"
                 );
 
             }
         );
 
 
-    if (completedTasks.length === 0) {
+    if (
+        completedTasks.length === 0
+    ) {
 
         container.innerHTML = `
             <div class="completed-empty">
@@ -469,13 +589,17 @@ function renderCompletedTasks(
 
 
 // ==========================================
-// CREATE TASK ELEMENT
+// CREATE TASK
 // ==========================================
 
-function createTaskElement(task) {
+function createTaskElement(
+    task
+) {
 
     const taskElement =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
 
 
     taskElement.className =
@@ -483,7 +607,8 @@ function createTaskElement(task) {
 
 
     if (
-        task.status === "completed"
+        task.status ===
+        "completed"
     ) {
 
         taskElement.classList.add(
@@ -493,30 +618,45 @@ function createTaskElement(task) {
     }
 
 
-    let timeText = "";
+    let timeText =
+        "";
 
 
     if (
-        task.status === "completed"
+        task.status ===
+        "completed"
     ) {
 
-        timeText =
+        if (
             task.completed_at
-                ? "Completed at " +
-                  formatTime(
-                      task.completed_at
-                  )
-                : "Completed earlier";
+        ) {
+
+            timeText =
+                "Completed at " +
+                formatTime(
+                    task.completed_at
+                );
+
+        } else {
+
+            timeText =
+                "Completed earlier";
+
+        }
 
     } else {
 
-        timeText =
+        if (
             task.added_at
-                ? "Added at " +
-                  formatTime(
-                      task.added_at
-                  )
-                : "";
+        ) {
+
+            timeText =
+                "Added at " +
+                formatTime(
+                    task.added_at
+                );
+
+        }
 
     }
 
@@ -526,22 +666,28 @@ function createTaskElement(task) {
         <input
             type="checkbox"
             ${
-                task.status === "completed"
+                task.status ===
+                "completed"
                     ? "checked"
                     : ""
             }
             onchange="toggleTask(${task.id})"
         >
 
+
         <div class="task-content">
 
             <span class="task-text">
-                ${escapeHTML(task.task)}
+                ${escapeHTML(
+                    task.task
+                )}
             </span>
+
 
             <span
                 class="task-time ${
-                    task.status === "completed"
+                    task.status ===
+                    "completed"
                         ? "completed-time"
                         : ""
                 }"
@@ -550,6 +696,7 @@ function createTaskElement(task) {
             </span>
 
         </div>
+
 
         <button
             class="delete-btn"
@@ -567,12 +714,16 @@ function createTaskElement(task) {
 
 
 // ==========================================
-// TOGGLE COMPLETED PANEL
+// COMPLETED TOGGLE
 // ==========================================
 
-function toggleCompleted(person) {
+function toggleCompleted(
+    person
+) {
 
-    if (person === "my") {
+    if (
+        person === "my"
+    ) {
 
         myCompletedOpen =
             !myCompletedOpen;
@@ -592,7 +743,9 @@ function toggleCompleted(person) {
     }
 
 
-    if (person === "friend") {
+    if (
+        person === "friend"
+    ) {
 
         friendCompletedOpen =
             !friendCompletedOpen;
@@ -628,7 +781,8 @@ function updateCompletedCount(
             function (task) {
 
                 return (
-                    task.status === "completed"
+                    task.status ===
+                    "completed"
                 );
 
             }
@@ -642,10 +796,12 @@ function updateCompletedCount(
 
 
 // ==========================================
-// COMPLETE TASK
+// TOGGLE TASK
 // ==========================================
 
-async function toggleTask(id) {
+async function toggleTask(
+    id
+) {
 
     const {
         data: task,
@@ -676,12 +832,11 @@ async function toggleTask(id) {
     }
 
 
-    // --------------------------------------
-    // Complete
-    // --------------------------------------
+    // COMPLETE
 
     if (
-        task.status === "pending"
+        task.status ===
+        "pending"
     ) {
 
         const { error } =
@@ -696,7 +851,8 @@ async function toggleTask(id) {
                         "completed",
 
                     completed_at:
-                        new Date().toISOString()
+                        new Date()
+                            .toISOString()
 
                 })
                 .eq(
@@ -707,7 +863,9 @@ async function toggleTask(id) {
 
         if (error) {
 
-            console.error(error);
+            console.error(
+                error
+            );
 
             alert(
                 "Unable to complete task.\n\n" +
@@ -721,12 +879,11 @@ async function toggleTask(id) {
     }
 
 
-    // --------------------------------------
-    // Reopen
-    // --------------------------------------
+    // REOPEN
 
     else if (
-        task.status === "completed"
+        task.status ===
+        "completed"
     ) {
 
         const { error } =
@@ -752,7 +909,9 @@ async function toggleTask(id) {
 
         if (error) {
 
-            console.error(error);
+            console.error(
+                error
+            );
 
             alert(
                 "Unable to reopen task.\n\n" +
@@ -775,7 +934,9 @@ async function toggleTask(id) {
 // DELETE TASK
 // ==========================================
 
-async function deleteTask(id) {
+async function deleteTask(
+    id
+) {
 
     const confirmed =
         confirm(
@@ -802,7 +963,9 @@ async function deleteTask(id) {
 
     if (error) {
 
-        console.error(error);
+        console.error(
+            error
+        );
 
         alert(
             "Unable to delete task.\n\n" +
@@ -839,7 +1002,8 @@ function updateProgress(
             function (task) {
 
                 return (
-                    task.status === "completed"
+                    task.status ===
+                    "completed"
                 );
 
             }
@@ -850,7 +1014,10 @@ function updateProgress(
         total === 0
             ? 0
             : Math.round(
-                (completed / total) * 100
+                (
+                    completed /
+                    total
+                ) * 100
             );
 
 
@@ -885,7 +1052,8 @@ function updateOverallProgress(
             function (task) {
 
                 return (
-                    task.status === "completed"
+                    task.status ===
+                    "completed"
                 );
 
             }
@@ -896,7 +1064,10 @@ function updateOverallProgress(
         total === 0
             ? 0
             : Math.round(
-                (completed / total) * 100
+                (
+                    completed /
+                    total
+                ) * 100
             );
 
 
@@ -915,7 +1086,7 @@ function updateOverallProgress(
 
 
 // ==========================================
-// MIDNIGHT PROCESS
+// MIDNIGHT
 // ==========================================
 
 async function handleNewDay() {
@@ -925,14 +1096,13 @@ async function handleNewDay() {
     );
 
 
-    // --------------------------------------
-    // Mark unfinished tasks
-    // from yesterday as not completed
-    // --------------------------------------
-
     const yesterday =
         getPreviousDateKey();
 
+
+    // --------------------------------------
+    // Mark unfinished tasks
+    // --------------------------------------
 
     const { error } =
         await supabaseClient
@@ -964,7 +1134,7 @@ async function handleNewDay() {
 
 
     // --------------------------------------
-    // Update today's date
+    // New day
     // --------------------------------------
 
     today =
@@ -972,7 +1142,9 @@ async function handleNewDay() {
 
 
     todayKey =
-        getDateKey(today);
+        getDateKey(
+            today
+        );
 
 
     currentDateKey =
@@ -982,12 +1154,11 @@ async function handleNewDay() {
     updateDateDisplay();
 
 
-    // --------------------------------------
     // Close completed panels
-    // --------------------------------------
 
     myCompletedOpen =
         false;
+
 
     friendCompletedOpen =
         false;
@@ -995,6 +1166,7 @@ async function handleNewDay() {
 
     myCompletedList.style.display =
         "none";
+
 
     friendCompletedList.style.display =
         "none";
@@ -1004,14 +1176,13 @@ async function handleNewDay() {
         "open"
     );
 
+
     friendCompletedBtn.classList.remove(
         "open"
     );
 
 
-    // --------------------------------------
     // Load new day
-    // --------------------------------------
 
     await loadTasks();
 
@@ -1019,7 +1190,7 @@ async function handleNewDay() {
 
 
 // ==========================================
-// CHECK FOR NEW DAY
+// MIDNIGHT CHECK
 // ==========================================
 
 setInterval(
@@ -1032,7 +1203,8 @@ setInterval(
 
 
         if (
-            newDateKey !== currentDateKey
+            newDateKey !==
+            currentDateKey
         ) {
 
             await handleNewDay();
@@ -1045,6 +1217,509 @@ setInterval(
 
 
 // ==========================================
+// HISTORY BUTTON
+// ==========================================
+
+historyBtn.addEventListener(
+    "click",
+    toggleHistory
+);
+
+
+async function toggleHistory() {
+
+    historyOpen =
+        !historyOpen;
+
+
+    if (!historyOpen) {
+
+        historyContainer.style.display =
+            "none";
+
+        historyBtn.textContent =
+            "📅 View Previous Days";
+
+        return;
+
+    }
+
+
+    historyContainer.style.display =
+        "block";
+
+
+    historyBtn.textContent =
+        "📅 Hide Previous Days";
+
+
+    await loadHistory();
+
+}
+
+
+// ==========================================
+// LOAD HISTORY
+// ==========================================
+
+async function loadHistory() {
+
+    historyContainer.innerHTML = `
+        <div class="history-empty">
+            Loading previous days...
+        </div>
+    `;
+
+
+    const { data, error } =
+        await supabaseClient
+            .from("tasks")
+            .select("*")
+            .lt(
+                "task_date",
+                todayKey
+            )
+            .order(
+                "task_date",
+                {
+                    ascending: false
+                }
+            )
+            .order(
+                "id",
+                {
+                    ascending: true
+                }
+            );
+
+
+    if (error) {
+
+        console.error(
+            "History error:",
+            error
+        );
+
+
+        historyContainer.innerHTML = `
+            <div class="history-empty">
+                Unable to load history.
+                <br><br>
+                ${escapeHTML(
+                    error.message
+                )}
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    if (
+        !data ||
+        data.length === 0
+    ) {
+
+        historyContainer.innerHTML = `
+            <div class="history-empty">
+                No previous days yet.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    renderHistory(
+        data
+    );
+
+}
+
+
+// ==========================================
+// RENDER HISTORY
+// ==========================================
+
+function renderHistory(
+    tasks
+) {
+
+    historyContainer.innerHTML =
+        "";
+
+
+    // Group by date
+
+    const grouped =
+        {};
+
+
+    tasks.forEach(
+        function (task) {
+
+            if (
+                !grouped[
+                    task.task_date
+                ]
+            ) {
+
+                grouped[
+                    task.task_date
+                ] = [];
+
+            }
+
+
+            grouped[
+                task.task_date
+            ].push(task);
+
+        }
+    );
+
+
+    const dates =
+        Object.keys(
+            grouped
+        );
+
+
+    dates.forEach(
+        function (dateKey) {
+
+            const dayTasks =
+                grouped[dateKey];
+
+
+            const dayElement =
+                document.createElement(
+                    "div"
+                );
+
+
+            dayElement.className =
+                "history-day";
+
+
+            const spideyTasks =
+                dayTasks.filter(
+                    function (task) {
+
+                        return (
+                            task.person ===
+                            "Spidey"
+                        );
+
+                    }
+                );
+
+
+            const batmanTasks =
+                dayTasks.filter(
+                    function (task) {
+
+                        return (
+                            task.person ===
+                            "Batman"
+                        );
+
+                    }
+                );
+
+
+            const completedCount =
+                dayTasks.filter(
+                    function (task) {
+
+                        return (
+                            task.status ===
+                            "completed"
+                        );
+
+                    }
+                ).length;
+
+
+            const totalCount =
+                dayTasks.length;
+
+
+            dayElement.innerHTML = `
+
+                <div
+                    class="history-day-header"
+                    onclick="toggleHistoryDay('${dateKey}')"
+                >
+
+                    <h3>
+                        📅 ${formatDate(
+                            dateKey
+                        )}
+                    </h3>
+
+                    <span class="history-summary">
+                        ${completedCount}/${totalCount}
+                        completed
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="history-day-content"
+                    id="history-${dateKey}"
+                >
+
+                    ${renderHistoryPerson(
+                        "Spidey",
+                        spideyTasks
+                    )}
+
+                    ${renderHistoryPerson(
+                        "Batman",
+                        batmanTasks
+                    )}
+
+                </div>
+
+            `;
+
+
+            historyContainer.appendChild(
+                dayElement
+            );
+
+        }
+    );
+
+}
+
+
+// ==========================================
+// HISTORY PERSON
+// ==========================================
+
+function renderHistoryPerson(
+    person,
+    tasks
+) {
+
+    if (
+        tasks.length === 0
+    ) {
+
+        return "";
+
+    }
+
+
+    const isSpidey =
+        person === "Spidey";
+
+
+    const titleClass =
+        isSpidey
+            ? "spidey"
+            : "batman";
+
+
+    const icon =
+        isSpidey
+            ? "🕷️"
+            : "🦇";
+
+
+    let html = `
+
+        <div class="history-person">
+
+            <div
+                class="
+                    history-person-title
+                    ${titleClass}
+                "
+            >
+                ${icon} ${person}
+            </div>
+
+    `;
+
+
+    tasks.forEach(
+        function (task) {
+
+            const completed =
+                task.status ===
+                "completed";
+
+
+            const statusText =
+                completed
+                    ? "✓ Completed"
+                    : "✕ Not completed";
+
+
+            const statusClass =
+                completed
+                    ? "completed"
+                    : "not-completed";
+
+
+            let timeHTML =
+                "";
+
+
+            if (
+                completed &&
+                task.completed_at
+            ) {
+
+                timeHTML = `
+                    <span class="history-time">
+                        Completed at
+                        ${formatTime(
+                            task.completed_at
+                        )}
+                    </span>
+                `;
+
+            } else {
+
+                timeHTML = `
+                    <span class="history-time">
+                        Task was not completed
+                    </span>
+                `;
+
+            }
+
+
+            html += `
+
+                <div class="history-task">
+
+                    <div class="history-task-name">
+
+                        ${escapeHTML(
+                            task.task
+                        )}
+
+                        ${timeHTML}
+
+                    </div>
+
+
+                    <span
+                        class="
+                            history-status
+                            ${statusClass}
+                        "
+                    >
+                        ${statusText}
+                    </span>
+
+                </div>
+
+            `;
+
+        }
+    );
+
+
+    html += `
+        </div>
+    `;
+
+
+    return html;
+
+}
+
+
+// ==========================================
+// TOGGLE HISTORY DAY
+// ==========================================
+
+function toggleHistoryDay(
+    dateKey
+) {
+
+    const element =
+        document.getElementById(
+            "history-" +
+            dateKey
+        );
+
+
+    if (!element) {
+
+        return;
+
+    }
+
+
+    if (
+        element.style.display ===
+        "none"
+    ) {
+
+        element.style.display =
+            "block";
+
+    } else {
+
+        element.style.display =
+            "none";
+
+    }
+
+}
+
+
+// ==========================================
+// FORMAT DATE
+// ==========================================
+
+function formatDate(
+    dateKey
+) {
+
+    const parts =
+        dateKey.split("-");
+
+
+    const date =
+        new Date(
+            Number(parts[0]),
+            Number(parts[1]) - 1,
+            Number(parts[2])
+        );
+
+
+    return date.toLocaleDateString(
+        "en-IN",
+        {
+            weekday:
+                "long",
+
+            day:
+                "numeric",
+
+            month:
+                "long",
+
+            year:
+                "numeric"
+        }
+    );
+
+}
+
+
+// ==========================================
 // DATE DISPLAY
 // ==========================================
 
@@ -1054,10 +1729,17 @@ function updateDateDisplay() {
         today.toLocaleDateString(
             "en-IN",
             {
-                weekday: "long",
-                day: "numeric",
-                month: "long",
-                year: "numeric"
+                weekday:
+                    "long",
+
+                day:
+                    "numeric",
+
+                month:
+                    "long",
+
+                year:
+                    "numeric"
             }
         );
 
@@ -1065,7 +1747,7 @@ function updateDateDisplay() {
 
 
 // ==========================================
-// GET PREVIOUS DATE
+// PREVIOUS DATE
 // ==========================================
 
 function getPreviousDateKey() {
@@ -1079,7 +1761,9 @@ function getPreviousDateKey() {
     );
 
 
-    return getDateKey(date);
+    return getDateKey(
+        date
+    );
 
 }
 
@@ -1088,16 +1772,23 @@ function getPreviousDateKey() {
 // FORMAT TIME
 // ==========================================
 
-function formatTime(timestamp) {
+function formatTime(
+    timestamp
+) {
 
     return new Date(
         timestamp
     ).toLocaleTimeString(
         "en-IN",
         {
-            hour: "numeric",
-            minute: "2-digit",
-            hour12: true
+            hour:
+                "numeric",
+
+            minute:
+                "2-digit",
+
+            hour12:
+                true
         }
     );
 
@@ -1108,7 +1799,9 @@ function formatTime(timestamp) {
 // DATE KEY
 // ==========================================
 
-function getDateKey(date) {
+function getDateKey(
+    date
+) {
 
     const year =
         date.getFullYear();
@@ -1147,7 +1840,9 @@ function getDateKey(date) {
 // ESCAPE HTML
 // ==========================================
 
-function escapeHTML(text) {
+function escapeHTML(
+    text
+) {
 
     const div =
         document.createElement(
@@ -1173,7 +1868,12 @@ async function initializeApp() {
     myCompletedList.style.display =
         "none";
 
+
     friendCompletedList.style.display =
+        "none";
+
+
+    historyContainer.style.display =
         "none";
 
 
