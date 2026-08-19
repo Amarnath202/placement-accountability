@@ -4,7 +4,7 @@
 
 
 // ==========================================
-// SUPABASE CONFIGURATION
+// SUPABASE
 // ==========================================
 
 const SUPABASE_URL =
@@ -12,7 +12,6 @@ const SUPABASE_URL =
 
 const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_RZbn7MBA5es3quB56YIMqg_En1jgp4n";
-
 
 const supabaseClient =
     window.supabase.createClient(
@@ -25,9 +24,11 @@ const supabaseClient =
 // DATE
 // ==========================================
 
-const today = new Date();
+let today = new Date();
 
-const todayKey = getDateKey(today);
+let todayKey = getDateKey(today);
+
+let currentDateKey = todayKey;
 
 
 // ==========================================
@@ -123,16 +124,7 @@ let friendCompletedOpen = false;
 // DATE DISPLAY
 // ==========================================
 
-todayDate.textContent =
-    today.toLocaleDateString(
-        "en-IN",
-        {
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-        }
-    );
+updateDateDisplay();
 
 
 // ==========================================
@@ -165,8 +157,6 @@ async function addTask() {
         taskInput.value.trim();
 
 
-    // Empty task check
-
     if (taskText === "") {
 
         alert("Please enter a task.");
@@ -178,11 +168,10 @@ async function addTask() {
     }
 
 
-    // Disable button while saving
-
     addTaskBtn.disabled = true;
 
-    addTaskBtn.textContent = "Adding...";
+    addTaskBtn.textContent =
+        "Adding...";
 
 
     const { error } =
@@ -202,20 +191,20 @@ async function addTask() {
                 completed:
                     false,
 
+                status:
+                    "pending",
+
                 completed_at:
                     null
 
             });
 
 
-    // Enable button
-
     addTaskBtn.disabled = false;
 
-    addTaskBtn.textContent = "Add Task";
+    addTaskBtn.textContent =
+        "Add Task";
 
-
-    // Error
 
     if (error) {
 
@@ -234,14 +223,10 @@ async function addTask() {
     }
 
 
-    // Clear input
-
     taskInput.value = "";
 
     taskInput.focus();
 
-
-    // Reload tasks
 
     await loadTasks();
 
@@ -295,15 +280,10 @@ async function loadTasks() {
 
 
 // ==========================================
-// RENDER ALL TASKS
+// RENDER TASKS
 // ==========================================
 
 function renderTasks(tasks) {
-
-
-    // --------------------------------------
-    // Separate people
-    // --------------------------------------
 
     const spideyTasks =
         tasks.filter(
@@ -329,10 +309,6 @@ function renderTasks(tasks) {
         );
 
 
-    // --------------------------------------
-    // Pending tasks
-    // --------------------------------------
-
     renderPendingTasks(
         spideyTasks,
         myTaskList
@@ -345,10 +321,6 @@ function renderTasks(tasks) {
     );
 
 
-    // --------------------------------------
-    // Completed tasks
-    // --------------------------------------
-
     renderCompletedTasks(
         spideyTasks,
         myCompletedList
@@ -360,10 +332,6 @@ function renderTasks(tasks) {
         friendCompletedList
     );
 
-
-    // --------------------------------------
-    // Progress
-    // --------------------------------------
 
     updateProgress(
         spideyTasks,
@@ -381,10 +349,6 @@ function renderTasks(tasks) {
     );
 
 
-    // --------------------------------------
-    // Completed counts
-    // --------------------------------------
-
     updateCompletedCount(
         spideyTasks,
         myCompletedCount
@@ -397,10 +361,6 @@ function renderTasks(tasks) {
     );
 
 
-    // --------------------------------------
-    // Overall progress
-    // --------------------------------------
-
     updateOverallProgress(
         tasks
     );
@@ -409,7 +369,7 @@ function renderTasks(tasks) {
 
 
 // ==========================================
-// RENDER PENDING TASKS
+// PENDING TASKS
 // ==========================================
 
 function renderPendingTasks(
@@ -425,14 +385,12 @@ function renderPendingTasks(
             function (task) {
 
                 return (
-                    task.completed === false
+                    task.status === "pending"
                 );
 
             }
         );
 
-
-    // No pending tasks
 
     if (pendingTasks.length === 0) {
 
@@ -447,16 +405,11 @@ function renderPendingTasks(
     }
 
 
-    // Create task elements
-
     pendingTasks.forEach(
         function (task) {
 
-            const element =
-                createTaskElement(task);
-
             container.appendChild(
-                element
+                createTaskElement(task)
             );
 
         }
@@ -466,7 +419,7 @@ function renderPendingTasks(
 
 
 // ==========================================
-// RENDER COMPLETED TASKS
+// COMPLETED TASKS
 // ==========================================
 
 function renderCompletedTasks(
@@ -482,14 +435,12 @@ function renderCompletedTasks(
             function (task) {
 
                 return (
-                    task.completed === true
+                    task.status === "completed"
                 );
 
             }
         );
 
-
-    // No completed tasks
 
     if (completedTasks.length === 0) {
 
@@ -504,16 +455,11 @@ function renderCompletedTasks(
     }
 
 
-    // Create completed task elements
-
     completedTasks.forEach(
         function (task) {
 
-            const element =
-                createTaskElement(task);
-
             container.appendChild(
-                element
+                createTaskElement(task)
             );
 
         }
@@ -536,9 +482,9 @@ function createTaskElement(task) {
         "task-item";
 
 
-    // Add completed class
-
-    if (task.completed) {
+    if (
+        task.status === "completed"
+    ) {
 
         taskElement.classList.add(
             "completed"
@@ -547,54 +493,43 @@ function createTaskElement(task) {
     }
 
 
-    // --------------------------------------
-    // Time text
-    // --------------------------------------
-
     let timeText = "";
 
 
-    if (task.completed) {
+    if (
+        task.status === "completed"
+    ) {
 
-        if (task.completed_at) {
-
-            timeText =
-                "Completed at " +
-                formatTime(
-                    task.completed_at
-                );
-
-        } else {
-
-            timeText =
-                "Completed earlier";
-
-        }
+        timeText =
+            task.completed_at
+                ? "Completed at " +
+                  formatTime(
+                      task.completed_at
+                  )
+                : "Completed earlier";
 
     } else {
 
-        if (task.added_at) {
-
-            timeText =
-                "Added at " +
-                formatTime(
-                    task.added_at
-                );
-
-        }
+        timeText =
+            task.added_at
+                ? "Added at " +
+                  formatTime(
+                      task.added_at
+                  )
+                : "";
 
     }
 
-
-    // --------------------------------------
-    // HTML
-    // --------------------------------------
 
     taskElement.innerHTML = `
 
         <input
             type="checkbox"
-            ${task.completed ? "checked" : ""}
+            ${
+                task.status === "completed"
+                    ? "checked"
+                    : ""
+            }
             onchange="toggleTask(${task.id})"
         >
 
@@ -606,7 +541,7 @@ function createTaskElement(task) {
 
             <span
                 class="task-time ${
-                    task.completed
+                    task.status === "completed"
                         ? "completed-time"
                         : ""
                 }"
@@ -619,7 +554,6 @@ function createTaskElement(task) {
         <button
             class="delete-btn"
             onclick="deleteTask(${task.id})"
-            title="Delete task"
         >
             ✕
         </button>
@@ -637,11 +571,6 @@ function createTaskElement(task) {
 // ==========================================
 
 function toggleCompleted(person) {
-
-
-    // --------------------------------------
-    // Spidey
-    // --------------------------------------
 
     if (person === "my") {
 
@@ -662,10 +591,6 @@ function toggleCompleted(person) {
 
     }
 
-
-    // --------------------------------------
-    // Batman
-    // --------------------------------------
 
     if (person === "friend") {
 
@@ -703,7 +628,7 @@ function updateCompletedCount(
             function (task) {
 
                 return (
-                    task.completed === true
+                    task.status === "completed"
                 );
 
             }
@@ -717,15 +642,10 @@ function updateCompletedCount(
 
 
 // ==========================================
-// COMPLETE / UNCOMPLETE TASK
+// COMPLETE TASK
 // ==========================================
 
 async function toggleTask(id) {
-
-
-    // --------------------------------------
-    // Get current task
-    // --------------------------------------
 
     const {
         data: task,
@@ -744,13 +664,11 @@ async function toggleTask(id) {
     if (fetchError) {
 
         console.error(
-            "Fetch task error:",
             fetchError
         );
 
         alert(
-            "Unable to update task.\n\n" +
-            fetchError.message
+            "Unable to update task."
         );
 
         return;
@@ -759,10 +677,12 @@ async function toggleTask(id) {
 
 
     // --------------------------------------
-    // Complete task
+    // Complete
     // --------------------------------------
 
-    if (!task.completed) {
+    if (
+        task.status === "pending"
+    ) {
 
         const { error } =
             await supabaseClient
@@ -771,6 +691,9 @@ async function toggleTask(id) {
 
                     completed:
                         true,
+
+                    status:
+                        "completed",
 
                     completed_at:
                         new Date().toISOString()
@@ -784,10 +707,7 @@ async function toggleTask(id) {
 
         if (error) {
 
-            console.error(
-                "Complete task error:",
-                error
-            );
+            console.error(error);
 
             alert(
                 "Unable to complete task.\n\n" +
@@ -802,10 +722,12 @@ async function toggleTask(id) {
 
 
     // --------------------------------------
-    // Uncomplete task
+    // Reopen
     // --------------------------------------
 
-    else {
+    else if (
+        task.status === "completed"
+    ) {
 
         const { error } =
             await supabaseClient
@@ -814,6 +736,9 @@ async function toggleTask(id) {
 
                     completed:
                         false,
+
+                    status:
+                        "pending",
 
                     completed_at:
                         null
@@ -827,10 +752,7 @@ async function toggleTask(id) {
 
         if (error) {
 
-            console.error(
-                "Uncomplete task error:",
-                error
-            );
+            console.error(error);
 
             alert(
                 "Unable to reopen task.\n\n" +
@@ -844,8 +766,6 @@ async function toggleTask(id) {
     }
 
 
-    // Reload
-
     await loadTasks();
 
 }
@@ -856,7 +776,6 @@ async function toggleTask(id) {
 // ==========================================
 
 async function deleteTask(id) {
-
 
     const confirmed =
         confirm(
@@ -883,10 +802,7 @@ async function deleteTask(id) {
 
     if (error) {
 
-        console.error(
-            "Delete task error:",
-            error
-        );
+        console.error(error);
 
         alert(
             "Unable to delete task.\n\n" +
@@ -904,7 +820,7 @@ async function deleteTask(id) {
 
 
 // ==========================================
-// UPDATE PERSON PROGRESS
+// PERSON PROGRESS
 // ==========================================
 
 function updateProgress(
@@ -914,7 +830,6 @@ function updateProgress(
     progressTextElement
 ) {
 
-
     const total =
         taskArray.length;
 
@@ -924,39 +839,28 @@ function updateProgress(
             function (task) {
 
                 return (
-                    task.completed === true
+                    task.status === "completed"
                 );
 
             }
         ).length;
 
 
-    let percentage = 0;
-
-
-    if (total > 0) {
-
-        percentage =
-            Math.round(
+    const percentage =
+        total === 0
+            ? 0
+            : Math.round(
                 (completed / total) * 100
             );
 
-    }
-
-
-    // Percentage text
 
     percentageElement.textContent =
         percentage + "%";
 
 
-    // Progress bar
-
     progressElement.style.width =
         percentage + "%";
 
-
-    // Text
 
     progressTextElement.textContent =
         `${completed} of ${total} completed`;
@@ -965,13 +869,12 @@ function updateProgress(
 
 
 // ==========================================
-// UPDATE OVERALL PROGRESS
+// OVERALL PROGRESS
 // ==========================================
 
 function updateOverallProgress(
     taskArray
 ) {
-
 
     const total =
         taskArray.length;
@@ -982,24 +885,19 @@ function updateOverallProgress(
             function (task) {
 
                 return (
-                    task.completed === true
+                    task.status === "completed"
                 );
 
             }
         ).length;
 
 
-    let percentage = 0;
-
-
-    if (total > 0) {
-
-        percentage =
-            Math.round(
+    const percentage =
+        total === 0
+            ? 0
+            : Math.round(
                 (completed / total) * 100
             );
-
-    }
 
 
     overallPercentage.textContent =
@@ -1017,12 +915,180 @@ function updateOverallProgress(
 
 
 // ==========================================
+// MIDNIGHT PROCESS
+// ==========================================
+
+async function handleNewDay() {
+
+    console.log(
+        "New day detected."
+    );
+
+
+    // --------------------------------------
+    // Mark unfinished tasks
+    // from yesterday as not completed
+    // --------------------------------------
+
+    const yesterday =
+        getPreviousDateKey();
+
+
+    const { error } =
+        await supabaseClient
+            .from("tasks")
+            .update({
+
+                status:
+                    "not_completed"
+
+            })
+            .eq(
+                "task_date",
+                yesterday
+            )
+            .eq(
+                "status",
+                "pending"
+            );
+
+
+    if (error) {
+
+        console.error(
+            "Midnight update error:",
+            error
+        );
+
+    }
+
+
+    // --------------------------------------
+    // Update today's date
+    // --------------------------------------
+
+    today =
+        new Date();
+
+
+    todayKey =
+        getDateKey(today);
+
+
+    currentDateKey =
+        todayKey;
+
+
+    updateDateDisplay();
+
+
+    // --------------------------------------
+    // Close completed panels
+    // --------------------------------------
+
+    myCompletedOpen =
+        false;
+
+    friendCompletedOpen =
+        false;
+
+
+    myCompletedList.style.display =
+        "none";
+
+    friendCompletedList.style.display =
+        "none";
+
+
+    myCompletedBtn.classList.remove(
+        "open"
+    );
+
+    friendCompletedBtn.classList.remove(
+        "open"
+    );
+
+
+    // --------------------------------------
+    // Load new day
+    // --------------------------------------
+
+    await loadTasks();
+
+}
+
+
+// ==========================================
+// CHECK FOR NEW DAY
+// ==========================================
+
+setInterval(
+    async function () {
+
+        const newDateKey =
+            getDateKey(
+                new Date()
+            );
+
+
+        if (
+            newDateKey !== currentDateKey
+        ) {
+
+            await handleNewDay();
+
+        }
+
+    },
+    30000
+);
+
+
+// ==========================================
+// DATE DISPLAY
+// ==========================================
+
+function updateDateDisplay() {
+
+    todayDate.textContent =
+        today.toLocaleDateString(
+            "en-IN",
+            {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }
+        );
+
+}
+
+
+// ==========================================
+// GET PREVIOUS DATE
+// ==========================================
+
+function getPreviousDateKey() {
+
+    const date =
+        new Date();
+
+
+    date.setDate(
+        date.getDate() - 1
+    );
+
+
+    return getDateKey(date);
+
+}
+
+
+// ==========================================
 // FORMAT TIME
 // ==========================================
 
-function formatTime(
-    timestamp
-) {
+function formatTime(timestamp) {
 
     return new Date(
         timestamp
@@ -1042,9 +1108,7 @@ function formatTime(
 // DATE KEY
 // ==========================================
 
-function getDateKey(
-    date
-) {
+function getDateKey(date) {
 
     const year =
         date.getFullYear();
@@ -1083,9 +1147,7 @@ function getDateKey(
 // ESCAPE HTML
 // ==========================================
 
-function escapeHTML(
-    text
-) {
+function escapeHTML(text) {
 
     const div =
         document.createElement(
@@ -1103,23 +1165,17 @@ function escapeHTML(
 
 
 // ==========================================
-// INITIALIZE APP
+// INITIALIZE
 // ==========================================
 
 async function initializeApp() {
 
-
-    // Hide completed panels initially
-
     myCompletedList.style.display =
         "none";
-
 
     friendCompletedList.style.display =
         "none";
 
-
-    // Load database
 
     await loadTasks();
 
